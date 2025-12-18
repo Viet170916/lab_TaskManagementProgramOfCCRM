@@ -1,0 +1,113 @@
+Yêu cầu:
+1. Viết chương trình quản lý task
+2. Chương trình chạy theo menu console
+   1. Add Task
+   2. Delete Task
+   3. Show Task
+   4. Exit
+
+Chức năng hệ thống:
+- Thêm task mới
+- Xóa task theo ID
+- Hiển thị danh sách task
+- Kiểm tra dữ liệu đầu vào
+- Kiểm tra trùng thời gian làm việc của assignee
+
+Mô tả xử lý Add Task:
+- Nhập requirement name
+  + không được rỗng
+
+- Nhập assignee
+  + không được rỗng
+
+- Nhập reviewer
+  + không được rỗng
+
+- Nhập task type
+  + chọn ID từ 1 đến 4
+  + 1: Code
+  + 2: Test
+  + 3: Design
+  + 4: Review
+
+- Nhập date
+  + định dạng dd-MM-yyyy
+  + ngày phải hợp lệ
+  + không được là ngày trong quá khứ
+
+- Nhập plan from
+  + giá trị từ 8.0 đến 17.0
+  + bước nhảy 0.5
+  + nếu là ngày hiện tại thì không được nhỏ hơn thời gian hiện tại
+
+- Nhập plan to
+  + giá trị từ 8.0 đến 17.5
+  + bước nhảy 0.5
+  + phải lớn hơn plan from
+
+- Kiểm tra assignee
+  + không được trùng khoảng thời gian với task khác cùng ngày
+
+Xử lý thời gian:
+- Thời gian làm việc được tính theo đơn vị 0.5 giờ
+- 0.5 tương ứng với 30 phút
+- Nếu task được tạo trong ngày hiện tại thì plan from không được nằm trong quá khứ
+
+Mô tả chức năng Delete Task:
+- Nhập task ID
+- Kiểm tra task ID có tồn tại hay không
+- Nếu tồn tại thì xóa task
+- Nếu không tồn tại thì báo lỗi
+
+Mô tả chức năng Show Task:
+- Hiển thị toàn bộ danh sách task
+- Hiển thị các thông tin:
+  + ID
+  + Task Type
+  + Requirement Name
+  + Date
+  + Plan From
+  + Plan To
+  + Assignee
+  + Reviewer
+- Nếu danh sách rỗng thì thông báo không có task
+
+Các function chính:
+- addTask():
+  + validate dữ liệu đầu vào
+  + kiểm tra trùng thời gian
+  + tạo task mới và lưu vào danh sách
+
+- deleteTask():
+  + tìm task theo ID
+  + xóa task khỏi danh sách
+
+- getDataTasks():
+  + trả về danh sách task hiện có
+
+- isAssigneeBusy():
+  + kiểm tra assignee có task trùng thời gian hay không
+
+- sameDate():
+  + kiểm tra hai ngày có trùng nhau hay không
+
+Luồng hoạt động:
+1. Hiển thị menu
+2. Người dùng chọn chức năng
+3. Nhập dữ liệu
+4. Hệ thống validate dữ liệu
+5. Thực hiện add task, delete task hoặc show task
+6. Hiển thị kết quả
+7. Quay lại menu hoặc thoát
+
+Test case:
+1. Requirement name rỗng -> báo lỗi
+2. Assignee rỗng -> báo lỗi
+3. Reviewer rỗng -> báo lỗi
+4. Date sai định dạng -> nhập lại
+5. Date trong quá khứ -> báo lỗi
+6. Plan from sai hoặc không đúng bước 0.5 -> nhập lại
+7. Plan to nhỏ hơn plan from -> nhập lại
+8. Assignee bị trùng task cùng thời gian -> báo lỗi
+9. Xóa task với ID không tồn tại -> báo lỗi
+10. Add task hợp lệ -> thêm thành công
